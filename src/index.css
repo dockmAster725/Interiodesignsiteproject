@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0907;
+  color: #faf6ee;
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0907;
+  color: #faf6ee;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background-color: #e8cfa4;
+  color: #0b0907;
+}
+
+.text-legible {
+  text-shadow: 0 2px 22px rgba(8, 6, 4, 0.92), 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.suthar-google-pin {
+  background: transparent;
+  border: 0;
+}
+
+.suthar-pin-callout {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 11, 9, 0.94);
+  color: #faf6ee;
+  border: 1px solid rgba(232, 207, 164, 0.45);
+  padding: 3px 8px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+}
+
+.suthar-pin-micro {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f3dfc0;
+  text-shadow: 0 1px 3px #0b0706, 0 0 6px #0b0706;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.leaflet-container {
+  background-color: #160c0b;
+  font-family: var(--font-sans);
+}
+
+.suthar-map-atelier .leaflet-tile-pane {
+  filter: sepia(0.42) hue-rotate(-36deg) saturate(1.48) contrast(1.16) brightness(1.04);
+}
+
+.suthar-map-warm .leaflet-tile-pane {
+  filter: sepia(0.16) hue-rotate(-8deg) saturate(0.92) contrast(1.04) brightness(0.95);
+}
+
+.suthar-map-dark .leaflet-tile-pane {
+  filter: contrast(1.16) brightness(1.18);
+}
+
+.leaflet-control-attribution {
+  background: rgba(16, 11, 9, 0.8) !important;
+  color: rgba(234, 226, 212, 0.72) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #e8cfa4 !important;
+}

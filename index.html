@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suthar's Interior — Architecture &amp; Spatial Craft</title>
+    <meta
+      name="description"
+      content="Suthar's Interior — Ahmedabad architecture and bespoke interior studio specializing in POP & false ceilings, electric work, custom furniture, furnishing, aluminium partitions, paint work, and 2D–3D design."
+    />
+    <meta property="og:title" content="Suthar's Interior — Architecture & Spatial Craft" />
+    <meta
+      property="og:description"
+      content="Suthar's Interior — Ahmedabad architecture and bespoke interior studio shaping residential and commercial spaces since 2013."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/frames-hd/Untitled_design__2_-0001_f131f927.webp"
+      fetchpriority="high"
+    />
+    <script>
+      (function () {
+        try {
+          var conn = navigator.connection;
+          var low =
+            Boolean(conn && conn.saveData) ||
+            (conn && (conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
+          var tag = low ? 'mob' : 'hd';
+          var openUrl = '/assets/packs/' + tag + '-open.pak';
+          var sparseUrl = '/assets/packs/' + tag + '-sparse.pak';
+          window.__SUTHAR_PACK_PREFETCH__ = {
+            tag: tag,
+            openUrl: openUrl,
+            sparseUrl: sparseUrl,
+            openPromise: fetch(openUrl, {priority: 'high'}),
+            sparsePromise: fetch(sparseUrl, {priority: 'auto'}),
+          };
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(function () {});
+          }
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
