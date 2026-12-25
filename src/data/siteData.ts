@@ -38,13 +38,13 @@ export const STUDIO_HUB_LOCATIONS: readonly StudioHubLocation[] = [
     id: 'studio',
     badge: 'Office Studio',
     title: "Suthar's Interior Studio",
-    address: "Suthar's Interior Studio, Shaligram Prime, South Bopal, Ahmedabad 380058",
+    address: 'Office Studio — Shaligram Prime, South Bopal, Ahmedabad 380058',
     summary:
       'Client consultation lounge, 2D–3D walkthrough desk, material library, and finish sample gallery.',
     mapsHref:
       "https://www.google.com/maps/search/?api=1&query=Suthar's+Interior+Studio,+Shaligram+Prime,+South+Bopal,+Ahmedabad,+Gujarat+380058",
-    mapX: 10.5,
-    mapY: 60.0,
+    mapX: 7.2,
+    mapY: 61.5,
   },
   {
     id: 'factory',
@@ -54,8 +54,8 @@ export const STUDIO_HUB_LOCATIONS: readonly StudioHubLocation[] = [
     summary:
       'CNC panel sizing, 150-ton cold-press lamination, automated edge-banding, and knock-down joinery unit.',
     mapsHref: 'https://maps.app.goo.gl/Hk83Bv1gJNBCFeAb7?g_st=aw',
-    mapX: 4.5,
-    mapY: 80.0,
+    mapX: 7.2,
+    mapY: 61.5,
   },
 ] as const;
 
@@ -289,30 +289,29 @@ export const SABARMATI_S_POLYLINE: ReadonlyArray<[number, number]> = SAMPLED_S_D
   return [lat, lng] as [number, number];
 });
 
-// Accurate real-world (x%, y%) pin coordinates calibrated directly to /assets/opt/ahmedabad-vector-map.webp
-// (Sabarmati River runs N->S around x=52->48->44->41->39->33; SG Highway runs x=28->24->20->18->13; SP Ring Rd W edge x=7%)
+// Exact (x%, y%) bottom-tip pin coordinates forming a smooth letter "S" across /assets/opt/ahmedabad-vector-map.webp
 const ACCURATE_AHMEDABAD_MAP_COORDS: Record<string, {mapX: number; mapY: number}> = {
-  'motera-sabarmati-east': {mapX: 55.5, mapY: 20.5}, // Koteshwar (East Bank, North)
-  'hansol-river-east': {mapX: 48.0, mapY: 19.5}, // Motera (North, near stadium & river bend)
-  'sabarmati-kotarpur': {mapX: 39.0, mapY: 15.5}, // Chandkheda (NW of Motera)
-  'vaishnodevi-circle': {mapX: 28.5, mapY: 12.0}, // Vaishnodevi Circle (SG Hwy & SP Ring Rd N)
-  'gota-cross-west': {mapX: 24.0, mapY: 24.5}, // Gota (SG Hwy West)
-  'sola-science-city': {mapX: 20.5, mapY: 36.0}, // Sola / Science City
-  'shilaj-rancharda': {mapX: 10.5, mapY: 42.0}, // Shilaj (West of Science City)
-  'thaltej-sbr': {mapX: 18.0, mapY: 47.5}, // Thaltej / Sindhu Bhavan Rd
-  'memnagar-drivein': {mapX: 28.0, mapY: 47.0}, // Memnagar / Gurukul
-  'usmanpura-riverfront': {mapX: 37.5, mapY: 46.5}, // Usmanpura (Riverfront West)
-  'ashram-bridge-crossing': {mapX: 44.0, mapY: 41.0}, // Subhash Bridge Crossing
-  'shahibaug-east': {mapX: 52.0, mapY: 37.5}, // Shahibaug (East Bank land)
-  'khanpur-river-east': {mapX: 44.5, mapY: 50.0}, // Shahibaug South / Khanpur (East Bank)
-  'kankaria-east': {mapX: 55.5, mapY: 63.5}, // Maninagar / Kankaria Lake shore
-  'isanpur-east-curve': {mapX: 55.5, mapY: 73.5}, // Ghodasar (South East)
-  'behram-bridge-crossing': {mapX: 42.0, mapY: 68.5}, // Riverfront South / Behrampura
-  'paldi-riverfront': {mapX: 36.0, mapY: 56.5}, // Paldi (Riverfront West)
-  'vasna-river-west': {mapX: 31.5, mapY: 64.0}, // Vasna (West Corridor)
-  'bopal-western': {mapX: 7.5, mapY: 52.5}, // Bopal (Far West, outside SG Hwy)
-  'bopal-south': {mapX: 6.5, mapY: 58.0}, // South Bopal (West, beside Studio)
-  'shela-club-o7': {mapX: 5.5, mapY: 65.5}, // Shela / Club O7 Rd (SW outer ring)
+  's01-hansol': {mapX: 61.0, mapY: 25.0},
+  's02-koteshwar': {mapX: 54.14, mapY: 19.13},
+  's03-motera': {mapX: 46.19, mapY: 16.75},
+  's04-chandkheda': {mapX: 37.52, mapY: 17.55},
+  'vaishnodevi-circle': {mapX: 29.71, mapY: 20.87},
+  's06-gota': {mapX: 23.45, mapY: 26.57},
+  'sola-science-city': {mapX: 20.44, mapY: 34.7},
+  'thaltej-sbr': {mapX: 24.02, mapY: 42.31},
+  's09-memnagar': {mapX: 31.0, mapY: 47.0},
+  'usmanpura-riverfront': {mapX: 38.89, mapY: 50.41},
+  's11-shahibaug': {mapX: 47.11, mapY: 53.56},
+  's12-asarwa': {mapX: 55.0, mapY: 57.0},
+  's13-kankaria': {mapX: 61.78, mapY: 62.07},
+  's14-maninagar': {mapX: 65.12, mapY: 69.94},
+  's15-ghodasar': {mapX: 62.12, mapY: 77.93},
+  's16-isanpur': {mapX: 55.76, mapY: 83.55},
+  's17-vatva': {mapX: 47.82, mapY: 86.89},
+  's18-behrampura': {mapX: 39.58, mapY: 88.01},
+  's19-vasna': {mapX: 30.91, mapY: 86.49},
+  's20-juhapura': {mapX: 23.39, mapY: 82.72},
+  's21-sarkhej': {mapX: 17.0, mapY: 77.0},
 };
 
 function getEquidistantPinCoord(
@@ -344,21 +343,21 @@ function getEquidistantPinCoord(
 }
 
 const RESIDENCE_MEDIA_BY_ID: Record<string, {image: string; imageAlt: string}> = {
-  'shela-club-o7': {
+  's21-sarkhej': {
     image: '/assets/opt/villa-marble-hearth.webp',
-    imageAlt: 'Double-height marble hearth villa with sunset courtyard glass and bouclé seating in Shela',
+    imageAlt: 'Double-height marble hearth villa with sunset courtyard glass and bouclé seating in Sarkhej',
   },
-  'bopal-south': {
+  's19-vasna': {
     image: '/assets/opt/villa-fluted-hearth.webp',
-    imageAlt: 'Fluted limestone niche hearth, velvet accent seating, and open oak kitchen in South Bopal',
+    imageAlt: 'Fluted limestone niche hearth, velvet accent seating, and open oak kitchen in Vasna',
   },
-  'bopal-western': {
+  's14-maninagar': {
     image: '/assets/opt/villa-stone-stair.webp',
-    imageAlt: 'Stacked stone fireplace, chevron wood floors, and floating oak stair residence in Bopal',
+    imageAlt: 'Stacked stone fireplace, chevron wood floors, and floating oak stair residence in Maninagar',
   },
-  'shilaj-rancharda': {
+  's11-shahibaug': {
     image: '/assets/opt/modular-showcase.webp',
-    imageAlt: 'Modular fluted walnut shelving residence with travertine staircase in Shilaj',
+    imageAlt: 'Modular fluted walnut shelving residence with travertine staircase in Shahibaug',
   },
   'thaltej-sbr': {
     image: '/assets/opt/offer-timber-ceiling.webp',
@@ -417,10 +416,10 @@ const PIN_METADATA: ReadonlyArray<
   Omit<SabarmatiClientPin, 'orderNumber' | 'lat' | 'lng' | 'mapX' | 'mapY' | 'image' | 'imageAlt'>
 > = [
   {
-    id: 'motera-sabarmati-east',
+    id: 's01-hansol',
     clientName: 'Pratik & Rhea Joshi',
     residenceTitle: 'Sabarmati Horizon Penthouse',
-    area: 'Koteshwar · Sabarmati East Bank',
+    area: 'Hansol · East Bank',
     bank: 'east',
     scope: 'POP False Ceiling · Electric Work · Custom Furniture',
     areaSqFt: '3,800 sq. ft.',
@@ -429,11 +428,11 @@ const PIN_METADATA: ReadonlyArray<
       'Every recessed light cove and modular wardrobe landed with exact millimeter alignment—finished three weeks ahead of our griha pravesh.',
   },
   {
-    id: 'hansol-river-east',
+    id: 's02-koteshwar',
     clientName: 'Brijesh & Kinjal Modi',
-    residenceTitle: 'Sabarmati North Promenade',
-    area: 'Motera · Sabarmati Riverfront North',
-    bank: 'west',
+    residenceTitle: 'Koteshwar Riverfront Residence',
+    area: 'Koteshwar · East Bank',
+    bank: 'east',
     scope: 'Modular Kitchen · Acoustic Partitioning',
     areaSqFt: '2,950 sq. ft.',
     rating: '4.8',
@@ -441,10 +440,10 @@ const PIN_METADATA: ReadonlyArray<
       'Zero dust indoors during handover—every panel came CNC-trimmed and edge-banded cleanly straight from the workshop.',
   },
   {
-    id: 'sabarmati-kotarpur',
+    id: 's03-motera',
     clientName: 'Nilesh & Tanvi Brahmbhatt',
-    residenceTitle: 'Indira Setu Residency',
-    area: 'Chandkheda · Riverfront Corridor',
+    residenceTitle: 'Sabarmati North Promenade',
+    area: 'Motera · West Bank',
     bank: 'west',
     scope: '2D–3D Design · Gypsum Ceiling · Custom Woodwork',
     areaSqFt: '3,100 sq. ft.',
@@ -453,10 +452,22 @@ const PIN_METADATA: ReadonlyArray<
       'Our 3D ceiling and lighting layout matched our finished residence effortlessly right down to warm concealed cove Kelvin tones.',
   },
   {
+    id: 's04-chandkheda',
+    clientName: 'Yash & Drashti Bhatt',
+    residenceTitle: 'Indira Setu Residency',
+    area: 'Chandkheda · West Bank',
+    bank: 'west',
+    scope: 'Turnkey Furniture · Electric Scenes · Paint Work',
+    areaSqFt: '3,600 sq. ft.',
+    rating: '4.9',
+    quote:
+      'Itemized material sheets gave us complete cost clarity on day one—no mid-project budget surprises.',
+  },
+  {
     id: 'vaishnodevi-circle',
     clientName: 'Dhruv & Sneha Trivedi',
     residenceTitle: 'Tapovan Terrace Residence',
-    area: 'Vaishnodevi Circle · SG Highway North',
+    area: 'Vaishnodevi Circle · West Bank',
     bank: 'west',
     scope: 'Modular Kitchen · Aluminium Profile Partitions',
     areaSqFt: '2,650 sq. ft.',
@@ -465,22 +476,22 @@ const PIN_METADATA: ReadonlyArray<
       'Near Vaishnodevi Circle, slim fluted-glass partitions open our kitchen and dining into one sunlit volume without kitchen noise.',
   },
   {
-    id: 'gota-cross-west',
-    clientName: 'Yash & Drashti Bhatt',
+    id: 's06-gota',
+    clientName: 'Nihar & Pooja Panchal',
     residenceTitle: 'Zundal Crown Villa',
-    area: 'Gota · SG Highway West',
+    area: 'Gota · West Bank',
     bank: 'west',
-    scope: 'Turnkey Furniture · Electric Scenes · Print Graphics',
-    areaSqFt: '3,600 sq. ft.',
-    rating: '4.9',
+    scope: '2D–3D Designing · Full Turnkey Furniture & Furnishing',
+    areaSqFt: '4,400 sq. ft.',
+    rating: '5.0',
     quote:
-      'Itemized material sheets gave us complete cost clarity on day one—no mid-project budget surprises.',
+      'What we approved in the 3D renders for our Gota villa is literally what stands in our living room today—down to linen drapes.',
   },
   {
     id: 'sola-science-city',
     clientName: 'Maitri & Kavan Parikh',
     residenceTitle: 'Science City Pavilion',
-    area: 'Sola · Science City Road, West',
+    area: 'Science City · West Bank',
     bank: 'west',
     scope: 'Soft Furnishing · Fluted Profiles · Wardrobes',
     areaSqFt: '4,250 sq. ft.',
@@ -489,22 +500,10 @@ const PIN_METADATA: ReadonlyArray<
       'Smooth edge-banded shutters feel solid and safe around our kids, with seamless soft-close action throughout.',
   },
   {
-    id: 'shilaj-rancharda',
-    clientName: 'Nihar & Pooja Panchal',
-    residenceTitle: 'Shilaj Courtyard Villa',
-    area: 'Shilaj · Western Ahmedabad',
-    bank: 'west',
-    scope: '2D–3D Designing · Full Turnkey Furniture & Furnishing',
-    areaSqFt: '5,400 sq. ft.',
-    rating: '5.0',
-    quote:
-      'What we approved in the 3D renders for our Shilaj villa is literally what stands in our living room today—down to linen drapes.',
-  },
-  {
     id: 'thaltej-sbr',
     clientName: 'Krunal & Juhi Choksi',
     residenceTitle: 'Sindhu Bhavan Duplex',
-    area: 'Thaltej · Sindhu Bhavan Road',
+    area: 'Thaltej · West Bank',
     bank: 'west',
     scope: 'POP False Ceiling · Custom Sofas · Drapery',
     areaSqFt: '3,950 sq. ft.',
@@ -513,10 +512,10 @@ const PIN_METADATA: ReadonlyArray<
       'Their upholstery and concealed lighting transformed how evening light settles across our Thaltej double-height living room.',
   },
   {
-    id: 'memnagar-drivein',
+    id: 's09-memnagar',
     clientName: 'Sanket & Prachi Raval',
     residenceTitle: 'Gurukul Sandstone House',
-    area: 'Memnagar · West Ahmedabad',
+    area: 'Memnagar · West Bank',
     bank: 'west',
     scope: 'Electric Work · Wardrobe Banks · Veneer Finish',
     areaSqFt: '2,800 sq. ft.',
@@ -528,31 +527,19 @@ const PIN_METADATA: ReadonlyArray<
     id: 'usmanpura-riverfront',
     clientName: 'Vikram & Anjali Shah',
     residenceTitle: 'Sabarmati Promenade Suite',
-    area: 'Usmanpura · Sabarmati Riverfront West',
+    area: 'Usmanpura · West Bank',
     bank: 'west',
-    scope: 'Furnishing · Custom Sofas · Acoustic Wall Print',
+    scope: 'Furnishing · Custom Sofas · Paint Work',
     areaSqFt: '3,200 sq. ft.',
     rating: '4.9',
     quote:
       'Overlooking the Sabarmati River, our living room needed calm restraint. Their upholstery and edge-banded joinery still feel brand new two years on.',
   },
   {
-    id: 'ashram-bridge-crossing',
-    clientName: 'Devang & Shruti Amin',
-    residenceTitle: 'Subhash Bridge Ateliers',
-    area: 'Sabarmati River Crossing · West-to-East',
-    bank: 'west',
-    scope: 'Aluminium Office Partition · Paint Work · Concealed Wiring',
-    areaSqFt: '4,500 sq. ft.',
-    rating: '4.9',
-    quote:
-      'Acoustic glass partitions and crisp lighting transformed our design office above the Sabarmati river promenade.',
-  },
-  {
-    id: 'shahibaug-east',
+    id: 's11-shahibaug',
     clientName: 'Harshvardhan & Nidhi Parekh',
     residenceTitle: 'Daffodils Heritage Bungalow',
-    area: 'Shahibaug · Sabarmati Riverfront East',
+    area: 'Shahibaug · East Bank',
     bank: 'east',
     scope: 'POP Ceilings · Concealed Wiring · Teak & Modular Joinery',
     areaSqFt: '6,200 sq. ft.',
@@ -561,34 +548,46 @@ const PIN_METADATA: ReadonlyArray<
       'Crossing the river daily, Suthar’s team blended heritage proportions with silent modular cabinetry and clean dust-free site execution.',
   },
   {
-    id: 'khanpur-river-east',
-    clientName: 'Firoz & Shabnam Mansuri',
-    residenceTitle: 'Sabarmati Eastern Courtyard',
-    area: 'Shahibaug South · Sabarmati East Bank',
+    id: 's12-asarwa',
+    clientName: 'Devang & Shruti Amin',
+    residenceTitle: 'Asarwa Courtyard Atelier',
+    area: 'Asarwa · East Bank',
     bank: 'east',
-    scope: 'Bespoke Dining · Custom Print Wall · False Ceiling',
+    scope: 'Aluminium Office Partition · Paint Work · Concealed Wiring',
+    areaSqFt: '3,500 sq. ft.',
+    rating: '4.9',
+    quote:
+      'Acoustic glass partitions and crisp lighting transformed our family studio with zero dust or rework.',
+  },
+  {
+    id: 's13-kankaria',
+    clientName: 'Firoz & Shabnam Mansuri',
+    residenceTitle: 'Kankaria Lakefront Residence',
+    area: 'Kankaria · East Bank',
+    bank: 'east',
+    scope: 'Bespoke Dining · Custom Paint Wall · False Ceiling',
     areaSqFt: '3,300 sq. ft.',
     rating: '4.8',
     quote:
       'Clean execution inside an occupied home—site assembly completed within days without messy saw dust.',
   },
   {
-    id: 'kankaria-east',
+    id: 's14-maninagar',
     clientName: 'Maulik & Foram Kothari',
-    residenceTitle: 'Kankaria Lakefront Studio & Home',
-    area: 'Maninagar · Near Kankaria, East Bank',
+    residenceTitle: 'Maninagar Studio & Home',
+    area: 'Maninagar · East Bank',
     bank: 'east',
     scope: 'Aluminium Office Partitions · Paint Work · Lighting',
     areaSqFt: '2,900 sq. ft.',
     rating: '4.8',
     quote:
-      'From crisp brand wall graphics to acoustic profile partitions, they handled electrical, false ceiling, and furniture in one tight schedule.',
+      'From crisp wall finishes to acoustic profile partitions, they handled electrical, false ceiling, and furniture in one tight schedule.',
   },
   {
-    id: 'isanpur-east-curve',
+    id: 's15-ghodasar',
     clientName: 'Keyur & Heena Solanki',
     residenceTitle: 'Ghodasar Minimal Residence',
-    area: 'Ghodasar · Sabarmati East South',
+    area: 'Ghodasar · East Bank',
     bank: 'east',
     scope: 'Modular Wardrobes · Concealed Electricals · POP',
     areaSqFt: '2,450 sq. ft.',
@@ -597,10 +596,10 @@ const PIN_METADATA: ReadonlyArray<
       'Precision CNC joinery saved weeks of waiting while giving us moisture-sealed kitchen shutters built to last.',
   },
   {
-    id: 'behram-bridge-crossing',
+    id: 's16-isanpur',
     clientName: 'Aarav & Kruti Chokshi',
-    residenceTitle: 'Sabarmati South Pier Home',
-    area: 'Riverfront South · East-to-West Crossing',
+    residenceTitle: 'Isanpur Modern Bungalow',
+    area: 'Isanpur · East Bank',
     bank: 'east',
     scope: 'Full Apartment Interiors · Kitchen & Furnishing',
     areaSqFt: '2,750 sq. ft.',
@@ -609,11 +608,11 @@ const PIN_METADATA: ReadonlyArray<
       'Their crew coordinated false ceiling, electric load balancing, and custom sofa delivery without a single missed deadline.',
   },
   {
-    id: 'paldi-riverfront',
+    id: 's17-vatva',
     clientName: 'Devanshi & Kunal Mehta',
-    residenceTitle: 'Riverview Ateliers',
-    area: 'Paldi · Sabarmati Riverfront West',
-    bank: 'west',
+    residenceTitle: 'Vatva Timber Suite',
+    area: 'Vatva · East Bank',
+    bank: 'east',
     scope: 'Turnkey Interior · Modular Storage · Drapery',
     areaSqFt: '3,450 sq. ft.',
     rating: '4.7',
@@ -621,11 +620,11 @@ const PIN_METADATA: ReadonlyArray<
       'Their factory-finished wardrobes had zero site mess, smooth sealed edges, and soft-close hardware that feels effortless every morning.',
   },
   {
-    id: 'vasna-river-west',
+    id: 's18-behrampura',
     clientName: 'Rishi & Palak Thakkar',
-    residenceTitle: 'Vasna Palm Sanctuary',
-    area: 'Vasna · Sabarmati West Corridor',
-    bank: 'west',
+    residenceTitle: 'Behrampura Riverview Home',
+    area: 'Behrampura · East Bank',
+    bank: 'east',
     scope: '2D–3D Render · Custom Furniture · POP Cove Lighting',
     areaSqFt: '3,150 sq. ft.',
     rating: '4.9',
@@ -633,40 +632,40 @@ const PIN_METADATA: ReadonlyArray<
       'Every drawer and partition aligns effortlessly—modular knock-down craftsmanship beats local carpenter work on every count.',
   },
   {
-    id: 'bopal-western',
-    clientName: 'Tejas & Riddhi Vyas',
-    residenceTitle: 'Ambli–Bopal Timber Loft',
-    area: 'Bopal · Western Ahmedabad',
-    bank: 'west',
-    scope: 'Aluminium Profiles · Study Joinery · Curtain Automation',
-    areaSqFt: '3,700 sq. ft.',
-    rating: '4.9',
-    quote:
-      'Across Bopal and Western Ahmedabad, our aluminium sliding partitions let daylight travel effortlessly with calm acoustic quiet.',
-  },
-  {
-    id: 'bopal-south',
+    id: 's19-vasna',
     clientName: 'Siddharth & Meera Desai',
-    residenceTitle: 'Gala Sanctuary Residence',
-    area: 'South Bopal · Ahmedabad West',
+    residenceTitle: 'Vasna Palm Sanctuary',
+    area: 'Vasna · West Bank',
     bank: 'west',
     scope: '2D–3D Render · Kitchen & Wardrobes · Electric & POP',
     areaSqFt: '4,100 sq. ft.',
     rating: '4.9',
     quote:
-      'Moving into South Bopal, we wanted predictable budgets and zero carpenter delays. Suthar’s Interior delivered itemized clarity from day one.',
+      'We wanted predictable budgets and zero carpenter delays. Suthar’s Interior delivered itemized clarity from day one.',
   },
   {
-    id: 'shela-club-o7',
+    id: 's20-juhapura',
+    clientName: 'Tejas & Riddhi Vyas',
+    residenceTitle: 'Juhapura Courtyard Loft',
+    area: 'Juhapura · West Bank',
+    bank: 'west',
+    scope: 'Aluminium Profiles · Study Joinery · Curtain Automation',
+    areaSqFt: '3,700 sq. ft.',
+    rating: '4.9',
+    quote:
+      'Our aluminium sliding partitions let daylight travel effortlessly across the living space with calm acoustic quiet.',
+  },
+  {
+    id: 's21-sarkhej',
     clientName: 'Rohan & Kavita Patel',
-    residenceTitle: 'Skyline Lawn Villa',
-    area: 'Shela · Near Club O7 Road',
+    residenceTitle: 'Sarkhej Skyline Villa',
+    area: 'Sarkhej · West Bank',
     bank: 'west',
     scope: 'Full Residence · Custom Sofas, Curtains & Modular Joinery',
     areaSqFt: '7,500 sq. ft.',
     rating: '5.0',
     quote:
-      'Walking into our finished Shela villa feels deeply calm—every joint and surface aligns.',
+      'Walking into our finished villa feels deeply calm—every joint and surface aligns.',
   },
 ];
 

@@ -28,10 +28,10 @@ interface TestimonialsAndMapSectionProps {
 type BankFilter = 'all' | 'west' | 'east';
 
 const FEATURED_CORRIDOR_IDS = [
-  'shela-club-o7',
-  'bopal-south',
-  'bopal-western',
-  'shilaj-rancharda',
+  's21-sarkhej',
+  's19-vasna',
+  's14-maninagar',
+  's11-shahibaug',
   'thaltej-sbr',
   'sola-science-city',
   'vaishnodevi-circle',
@@ -42,10 +42,10 @@ function GoogleRedPinSvg({isActive}: {isActive: boolean}) {
   return (
     <svg
       viewBox="0 0 28 38"
-      className={`block transition-transform duration-200 ${
+      className={`block origin-bottom transition-transform duration-200 ${
         isActive
           ? 'h-9 w-7 drop-shadow-[0_6px_14px_rgba(234,67,53,0.75)] sm:h-10 sm:w-[30px]'
-          : 'h-6 w-[18px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.75)] group-hover:scale-115 sm:h-7 sm:w-[21px]'
+          : 'h-6 w-[18px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.75)] group-hover/pin:scale-115 sm:h-7 sm:w-[21px]'
       }`}
       aria-hidden="true"
     >
@@ -65,7 +65,7 @@ function StudioHubPinSvg({isActive}: {isActive: boolean}) {
   return (
     <svg
       viewBox="0 0 28 38"
-      className={`block transition-transform duration-200 ${
+      className={`block origin-bottom transition-transform duration-200 ${
         isActive
           ? 'h-10 w-[30px] drop-shadow-[0_6px_18px_rgba(245,197,66,0.95)] sm:h-11 sm:w-8'
           : 'h-8 w-6 drop-shadow-[0_4px_12px_rgba(212,160,23,0.75)] group-hover/pin:scale-115 sm:h-9 sm:w-7'
@@ -85,7 +85,7 @@ function StudioHubPinSvg({isActive}: {isActive: boolean}) {
 }
 
 export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSectionProps) {
-  const [selectedPinId, setSelectedPinId] = useState<string>('shela-club-o7');
+  const [selectedPinId, setSelectedPinId] = useState<string>('s21-sarkhej');
   const [activeReviewIdx, setActiveReviewIdx] = useState<number>(0);
   const [deckBatch, setDeckBatch] = useState<0 | 1>(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -667,10 +667,9 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                   );
                 })}
 
-                {/* Office Studio (Golden Pin, South Bopal) & Modular Factory (Red Pin, Goraj) */}
-                {STUDIO_HUB_LOCATIONS.map((hub) => {
+                {/* Golden Office Studio Pin (South Bopal) — Factory pin intentionally omitted from map visual */}
+                {STUDIO_HUB_LOCATIONS.filter((hub) => hub.id === 'studio').map((hub) => {
                   const isActive = selectedHubId === hub.id;
-                  const isStudio = hub.id === 'studio';
                   return (
                     <button
                       key={hub.id}
@@ -682,9 +681,9 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                       style={{
                         left: `${hub.mapX}%`,
                         top: `${hub.mapY}%`,
-                        zIndex: isActive ? 45 : isStudio ? 35 : 30,
+                        zIndex: isActive ? 45 : 35,
                       }}
-                      aria-label={`${hub.badge}: ${hub.address}`}
+                      aria-label={hub.address}
                       className="group/pin absolute -translate-x-1/2 -translate-y-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8CFA4]"
                     >
                       {isActive ? (
@@ -692,11 +691,7 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                       ) : (
                         <span className="suthar-pin-micro">{hub.badge}</span>
                       )}
-                      {isStudio ? (
-                        <StudioHubPinSvg isActive={isActive} />
-                      ) : (
-                        <GoogleRedPinSvg isActive={isActive} />
-                      )}
+                      <StudioHubPinSvg isActive={isActive} />
                     </button>
                   );
                 })}
@@ -715,6 +710,7 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
               <div className="grid grid-cols-1 gap-4 border-b border-white/12 pb-6 sm:grid-cols-2">
                 {STUDIO_HUB_LOCATIONS.map((hub) => {
                   const isActiveHub = selectedHubId === hub.id;
+                  const isStudio = hub.id === 'studio';
                   return (
                     <div
                       key={hub.id}
@@ -722,26 +718,43 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                         isActiveHub ? 'border-[#E8CFA4]' : 'border-white/15'
                       }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => setSelectedHubId(hub.id)}
-                        className="text-left"
-                      >
-                        <p className="font-mono text-[10px] tracking-[0.12em] text-[#E8CFA4] uppercase">
-                          {hub.badge}
-                        </p>
-                        <p className="mt-1 font-display text-base font-medium text-[#FAF6EE]">
-                          {hub.title}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#B9B0A5]">{hub.address}</p>
-                      </button>
+                      {isStudio ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedHubId(hub.id)}
+                          className="text-left"
+                        >
+                          <p className="font-mono text-[10px] tracking-[0.12em] text-[#E8CFA4] uppercase">
+                            {hub.badge}
+                          </p>
+                          <p className="mt-1 font-display text-base font-medium text-[#FAF6EE]">
+                            {hub.title}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#B9B0A5]">{hub.address}</p>
+                        </button>
+                      ) : (
+                        <a
+                          href={hub.mapsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block text-left transition-opacity hover:opacity-85"
+                        >
+                          <p className="font-mono text-[10px] tracking-[0.12em] text-[#E8CFA4] uppercase">
+                            {hub.badge}
+                          </p>
+                          <p className="mt-1 font-display text-base font-medium text-[#FAF6EE]">
+                            {hub.title}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#B9B0A5]">{hub.address}</p>
+                        </a>
+                      )}
                       <a
                         href={hub.mapsHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] text-[#E8CFA4] transition-opacity hover:opacity-80"
                       >
-                        <span>Pin Location</span>
+                        <span>Open in Google Maps</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     </div>
@@ -982,9 +995,8 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                   );
                 })}
 
-                {STUDIO_HUB_LOCATIONS.map((hub) => {
+                {STUDIO_HUB_LOCATIONS.filter((hub) => hub.id === 'studio').map((hub) => {
                   const isActive = selectedHubId === hub.id;
-                  const isStudio = hub.id === 'studio';
                   return (
                     <button
                       key={hub.id}
@@ -993,9 +1005,9 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                       style={{
                         left: `${hub.mapX}%`,
                         top: `${hub.mapY}%`,
-                        zIndex: isActive ? 45 : isStudio ? 35 : 30,
+                        zIndex: isActive ? 45 : 35,
                       }}
-                      aria-label={`${hub.badge}: ${hub.address}`}
+                      aria-label={hub.address}
                       className="group/pin absolute -translate-x-1/2 -translate-y-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8CFA4]"
                     >
                       {isActive ? (
@@ -1003,11 +1015,7 @@ export function TestimonialsAndMapSection({onConsult}: TestimonialsAndMapSection
                       ) : (
                         <span className="suthar-pin-micro">{hub.badge}</span>
                       )}
-                      {isStudio ? (
-                        <StudioHubPinSvg isActive={isActive} />
-                      ) : (
-                        <GoogleRedPinSvg isActive={isActive} />
-                      )}
+                      <StudioHubPinSvg isActive={isActive} />
                     </button>
                   );
                 })}
